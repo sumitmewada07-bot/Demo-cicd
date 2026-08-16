@@ -1,26 +1,46 @@
-name: CI/CD Pipeline - Shree Shyam Auto Parts
+name: CI CD Pipeline
 
 on:
   push:
-    branches: [ "main" ]
+    branches:
+      - main
 
 jobs:
-  build-and-push:
-    runs-on: ubuntu-latest
+
+  deploy:
+
+    runs-on: self-hosted  # Agar Ubuntu runner hai toh 'ubuntu-latest' bhi likh sakte hain
 
     steps:
-    - name: Checkout Code
-      uses: actions/checkout@v3
 
-    - name: Log in to Docker Hub
-      uses: actions/docker-login-action@v2
-      with:
-        username: ${{ secrets.DOCKERHUB_USERNAME }}
-        password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Checkout Code
+        uses: actions/checkout@v4
 
-    - name: Build and Push Docker Image
-      uses: actions/docker-build-push-action@v4
-      with:
-        context: .
-        push: true
-        tags: ${{ secrets.DOCKERHUB_USERNAME }}/shree-shyam-auto:latest
+      - name: Show Files
+        run: ls -la
+
+      - name: Check Docker
+        run: docker --version
+
+      - name: Build Docker Image
+        run: docker build -t demo-cicd:latest .
+
+      - name: Stop Old Container
+        run: docker stop demo-cicd-container || true
+        continue-on-error: true
+
+      - name: Remove Old Container
+        run: docker rm demo-cicd-container || true
+        continue-on-error: true
+
+      - name: Run Container
+        run: docker run -d -p 8080:80 --name demo-cicd-container demo-cicd:latest
+
+      - name: Wait
+        run: sleep 10
+
+      - name: Show Containers
+        run: docker ps
+
+      - name: Test Website
+        run: curl -f http://localhost:8080
