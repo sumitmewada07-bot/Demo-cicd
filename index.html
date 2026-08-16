@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shree Shyam Auto Parts | Shujalpur Mandi</title>
+    <!-- FontAwesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-motorcycle logo-icon"></i>
+            <div>
+                <span class="brand-en">SHREE SHYAM <span>AUTO PARTS</span></span>
+                <span class="brand-hi">श्री श्याम ऑटो पार्ट्स</span>
+            </div>
+        </div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#gallery">Photos</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <a href="tel:7067270804" class="btn-call"><i class="fa-solid fa-phone"></i> Call Karein</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <span class="badge">Shujalpur Mandi Ki Best Auto Parts Shop</span>
+                <h1>Har Tarah Ki Bike Ki <span class="highlight">Servicing & Original Parts</span></h1>
+                <p>Nayi ho ya purani, har gadi ke genuine auto parts aur expert mechanic servicing yahan milti hai.</p>
+                <div class="hero-btns">
+                    <a href="#booking" class="btn-primary">Service Book Karein</a>
+                    <a href="https://wa.me/917067270804" target="_blank" class="btn-whatsapp"><i class="fa-brands fa-whatsapp"></i> WhatsApp Chat</a>
+                </div>
+            </div>
+            
+            <!-- 3D Card -->
+            <div class="card-3d-wrap">
+                <div class="card-3d" id="heroCard">
+                    <div class="card-badge">DUKAN NO. 6</div>
+                    <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80" alt="Bike Servicing">
+                    <div class="card-details">
+                        <h3>श्री श्याम ऑटो पार्ट्स</h3>
+                        <p><i class="fa-solid fa-user-check"></i> Malik: <strong>Shiv Mewada (शिव मेवाड़ा)</strong></p>
+                        <p><i class="fa-solid fa-location-dot"></i> CM Rise Ke Paas, 6 No. Dukan, Shujalpur Mandi</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services-section">
+        <h2 class="section-title">Hamari <span>Services (क्या-क्या काम होता है)</span></h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fa-solid fa-screws-tilting service-icon"></i>
+                <h3>Complete Bike Servicing</h3>
+                <p>Engine tuning, mobil oil change, brake setting aur smooth riding ke liye full checkup.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-gears service-icon"></i>
+                <h3>Original Spare Parts</h3>
+                <p>Hero, Honda, Bajaj, TVS, Royal Enfield sabhi gadiyo ke 100% genuine parts.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-car-battery service-icon"></i>
+                <h3>Battery & Self Start Work</h3>
+                <p>Nayi battery fitting, self-start repair aur wiring ki complete problem solution.</p>
+            </div>
+            <div class="service-card">
+                <i class="fa-solid fa-wrench service-icon"></i>
+                <h3>Engine Overhauling</h3>
+                <p>Heavy engine repair work, clutch plate replacement aur mileage tuning.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <h2 class="section-title">Dukan & Workshop <span>Photos</span></h2>
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- Dynamic Photos Injected by JS -->
+        </div>
+    </section>
+
+    <!-- Contact & Booking -->
+    <section id="contact" class="contact-section">
+        <div class="contact-container">
+            <!-- Address Box -->
+            <div class="owner-box">
+                <div class="owner-avatar">
+                    <i class="fa-solid fa-store"></i>
+                </div>
+                <h2>Dukan Ki Jankari</h2>
+                <h3>Shiv Mewada (शिव मेवाड़ा)</h3>
+                <p class="role">Owner & Master Mechanic</p>
+                <div class="info-list">
+                    <p><i class="fa-solid fa-phone"></i> <strong>Mobile:</strong> +91 7067270804</p>
+                    <p><i class="fa-solid fa-location-dot"></i> <strong>Pura Pata:</strong> CM Rise School Ke Paas, 6 Number Dukan, Shujalpur Mandi, Zila Shajapur (M.P.)</p>
+                    <p><i class="fa-solid fa-clock"></i> <strong>Timings:</strong> Subah 8:00 AM se Raat 8:30 PM tak</p>
+                </div>
+            </div>
+
+            <!-- Booking Form -->
+            <div class="booking-box" id="booking">
+                <h2>Servicing <span>Book Karein</span></h2>
+                <form id="bookingForm">
+                    <input type="text" id="custName" placeholder="Aapka Naam" required>
+                    <input type="tel" id="custPhone" placeholder="Mobile Number" required>
+                    <input type="text" id="bikeModel" placeholder="Gadi Ka Naam (e.g. Splendor, Pulsar, Activa)" required>
+                    <select id="serviceType">
+                        <option value="Full Servicing">Full Servicing</option>
+                        <option value="Oil Change & Engine Tuning">Oil Change & Tuning</option>
+                        <option value="Spare Parts Badalna">Spare Parts Badalna</option>
+                        <option value="Battery / Wiring Checkup">Battery / Wiring Work</option>
+                    </select>
+                    <button type="submit" class="btn-primary btn-block"><i class="fa-brands fa-whatsapp"></i> WhatsApp Par Message Bhejein</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; Shree Shyam Auto Parts - CM Rise School Ke Paas, 6 No. Dukan, Shujalpur Mandi.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
